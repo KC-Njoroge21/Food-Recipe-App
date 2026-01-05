@@ -19,7 +19,7 @@ const Home = () => {
   return (
     <div className='flex flex-wrap gap-8 justify-center'>
       {
-        recipeList.length <= 0 ? <div>
+        recipeList.length <= 0 ? <div className='text-center text-2xl mt-10'>
           No Items Yet
         </div> : recipeList.map((recipe, index) => {
           return (

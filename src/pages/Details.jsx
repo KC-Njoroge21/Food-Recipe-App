@@ -6,7 +6,7 @@ const Details = () => {
 
   const { id } = useParams()
  
-  const { detailsItem, setDetailsItem} = useContext(GlobalContext)
+  const { detailsItem, setDetailsItem, getFavoriteItem } = useContext(GlobalContext)
 
   const fetchDetails = async () => {
     try {
@@ -35,7 +35,7 @@ const Details = () => {
       </div>
        <div className='flex flex-col justify-center gap-4'>
         <h2 className='text-3xl font-semibold tracking-wide'>{detailsItem.title}</h2>
-        <button className='bg-black p-2 w-[50%] font-semibold cursor-pointer uppercase text-white rounded-md'>
+        <button onClick={() => {getFavoriteItem(detailsItem)}} className='bg-black p-2 w-[50%] font-semibold cursor-pointer uppercase text-white rounded-md'>
           Add to Favorites
         </button>
         <h2 className='text-2xl'>Ingredients:</h2>

@@ -7,6 +7,7 @@ export default function GlobalState({ children }) {
   const [recipeList, setRecipeList] = useState([]);
   const [loading, setLoading] = useState(false);
   const [detailsItem, setDetailsItem] = useState(null);
+  const [favorites, setFavorites] = useState([]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -27,6 +28,19 @@ export default function GlobalState({ children }) {
     }
   };
 
+  const getFavoriteItem = (data) => {
+    const favoriteItem = data;
+    const exist = favorites.find((item) => {
+      return item.recipe_id === favoriteItem.recipe_id;
+    })
+    if (exist) {
+      alert("Item already in Favorites");
+    } else {
+      setFavorites([...favorites, data]);
+      console.log(favorites);
+    }
+  }
+
   return (
     <GlobalContext.Provider
       value={{
@@ -37,7 +51,9 @@ export default function GlobalState({ children }) {
         recipeList,
         setLoading,
         detailsItem,
-        setDetailsItem
+        setDetailsItem,
+        getFavoriteItem, 
+        favorites
       }}
     >
       {children}

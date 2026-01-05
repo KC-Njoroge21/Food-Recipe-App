@@ -17,7 +17,7 @@ const RecipeItem = (props) => {
       </div>
       <button className="p-2 bg-black text-white rounded-md font-semibold tracking-wide cursor-pointer">
         <Link to={`/recipe-item/${props.recipe.recipe_id}`}>
-          VIEW DETAILS
+          RECIPE DETAILS
         </Link>
       </button>
     </div>
